@@ -1,16 +1,17 @@
 {
   "name": "wxt-react-starter",
-  "version": "0.0.0",
+  "version": "0.0.4",
   "private": true,
   "description": "manifest.json description",
   "type": "module",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
-    "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
-    "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
+    "bump": "node scripts/bump-version.mjs",
+    "build": "node scripts/bump-version.mjs && wxt build",
+    "build:firefox": "node scripts/bump-version.mjs && wxt build -b firefox",
+    "zip": "node scripts/bump-version.mjs && wxt zip",
+    "zip:firefox": "node scripts/bump-version.mjs && wxt zip -b firefox",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare"
   },
